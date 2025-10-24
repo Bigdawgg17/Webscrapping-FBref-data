@@ -1,0 +1,11 @@
+import pandas as pd
+
+df = pd.read_html('https://fbref.com/en/comps/676/stats/UEFA-Euro-Stats',
+                 attrs={"id":"stats_squads_standard_for"})[0]
+
+df.head()
+
+df.columns
+
+df.columns = ['_'.join(col).strip() for col in df.columns.values]
+df
